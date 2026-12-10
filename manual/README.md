@@ -10,6 +10,9 @@ credenciais e fornece os dados dos próprios produtos.
 2. [Primeiro anúncio — como conversar com o agente](02-PRIMEIRO-ANUNCIO.md)
 3. [Roteiro da gravação](ROTEIRO-VIDEO.md)
 
+**Começando sem API (leigo):** [modo sem API](03-MODO-SEM-API.md) — pula as chaves do ML e da OpenAI;
+o agente escreve tudo e você publica pelo formulário.
+
 **Trilha Hermes (em teste):** [instalar e conectar à assinatura do Claude](HERMES-INSTALACAO.md) —
 alternativa ao Claude Code/Codex, ainda em validação; não faz parte da aula gravada.
 

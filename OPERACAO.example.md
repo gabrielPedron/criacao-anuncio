@@ -5,6 +5,7 @@ do git porque contém contexto do seu negócio e da sua conta.
 
 ## Quem opera
 
+- **Modo:** [com API / sem API — `sem API` segue manual/03-MODO-SEM-API.md]
 - **Negócio:** [nome e nicho]
 - **Conta do Mercado Livre:** [apelido da conta]
 - **Site:** MLB

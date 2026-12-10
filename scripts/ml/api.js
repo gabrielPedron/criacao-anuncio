@@ -19,7 +19,8 @@ export async function ml(caminho, opcoes = {}) {
       ...opcoes,
       headers: { Authorization: `Bearer ${token}`, accept: 'application/json', ...opcoes.headers },
     });
-    if (r.ok) return r.json();
+    // alguns POST (ex.: marketplace/v2/.../send-message) voltam 2xx com corpo vazio: r.json() quebraria
+    if (r.ok) return r.status === 204 || !(await r.clone().text()) ? true : r.json();
 
     const texto = await r.text();
     ultimoErro = new Error(`ML ${r.status} em ${url}\n${texto.slice(0, 800)}`);

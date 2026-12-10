@@ -17,6 +17,13 @@ export function categoriasDaEntrada(md: string): string[] {
   return categorias;
 }
 
+/** Nicho do campo **Nicho** ("nichos/tintas.md" → "tintas"); undefined se vazio, "nenhum" ou ainda o modelo. */
+export function nichoDaEntrada(md: string): string | undefined {
+  const valor = campo(md, "Nicho");
+  if (!valor || /^\[|^nenhum/i.test(valor)) return undefined;
+  return valor.match(/^(?:nichos\/)?([^\s/]+?)(?:\.md)?(?:\s|$)/i)?.[1]?.toLowerCase();
+}
+
 /** Nome do produto no título da ficha ("# Ficha de entrada — X"); vazio se ainda for o modelo. */
 export function nomeDoProduto(md: string): string {
   const nome = md.match(/^# Ficha de entrada — (.+)$/m)?.[1]?.trim() ?? "";

@@ -39,6 +39,7 @@
     "ml:coletar": "node scripts/ml/coletar.ts",
     "ml:posicao": "node scripts/ml/posicao.ts",
     "ml:proximo": "node scripts/ml/proximo.ts",
-    "test": "node --test scripts/ml/*.test.ts"
+    "personalizacao": "node scripts/personalizacao/cli.ts",
+    "test": "node --test scripts/ml/*.test.ts scripts/personalizacao/*.test.ts scripts/hermes/*.test.ts"
   }
 }

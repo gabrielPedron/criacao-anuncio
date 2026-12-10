@@ -1,7 +1,7 @@
 // Funções puras do leitor de páginas. Não abre Chrome.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { slugDaBusca, idsDoLink, limparAvaliacao, pausaEntrePaginas, motivoParaParar, contarPagina, cacheValido, diaLocal, numeroDoEnv } from "./chrome.ts";
+import { slugDaBusca, idsDoLink, limparAvaliacao, pausaEntrePaginas, motivoParaParar, contarPagina, cacheValido, diaLocal, numeroDoEnv, LIMITE_PADRAO } from "./chrome.ts";
 
 test("slugDaBusca tira acento, caixa e pontuação", () => {
   assert.equal(slugDaBusca("Tinta Acrílica p/ Piso"), "tinta-acrilica-p-piso");
@@ -90,4 +90,20 @@ test("numeroDoEnv: vazio, texto ou negativo usa o padrão; 0 vale", () => {
   assert.equal(numeroDoEnv("-5", 80), 80);
   assert.equal(numeroDoEnv(" 40 ", 80), 40);
   assert.equal(numeroDoEnv("0", 80), 0);          // 0 de propósito: Chrome desligado
+});
+
+test("motivoParaParar: a pausa diz o tipo da barreira e o comando que a levou (16/11)", () => {
+  const agora = new Date("2026-11-16T22:00:00");
+  const r = { dia: "2026-11-16", paginas: 37, barrado_em: new Date(agora.getTime() - 3_600_000).toISOString(), barreira: "O ML pediu captcha", comando: "busca.ts tinta termica" };
+  assert.match(motivoParaParar(r, agora, 80)!, /\(O ML pediu captcha, no busca\.ts tinta termica\)/);
+  assert.doesNotMatch(motivoParaParar({ ...r, barreira: undefined, comando: undefined }, agora, 80)!, /\(/);
+});
+
+test("teto padrão é 40 páginas por dia (17/11, depois da barreira de 16/11)", () => {
+  assert.equal(LIMITE_PADRAO, 40);
+  assert.equal(numeroDoEnv(undefined, LIMITE_PADRAO), 40);
+  const agora = new Date(2026, 10, 17, 15, 0);
+  const r = { dia: diaLocal(agora), paginas: 39, barrado_em: null };
+  assert.equal(motivoParaParar(r, agora, LIMITE_PADRAO), null);
+  assert.match(motivoParaParar({ ...r, paginas: 40 }, agora, LIMITE_PADRAO)!, /Limite de 40/);
 });

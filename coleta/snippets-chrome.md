@@ -41,7 +41,7 @@ Escala de gente, não de robô. Tudo isso está em `scripts/ml/chrome.ts` e vale
 | Uma aba, uma página por vez | nada em paralelo, nenhum comando abre duas abas |
 | Pausa de leitura entre páginas | 2,5 a 5 s; 1 vez em 6, de 6 a 12 s. Média ~4,6 s: um produto inteiro (~15 páginas) leva ~1 min a mais que sem pausa |
 | Rolagem até o fim antes de ler | carrega o que a página monta aos poucos (cards, avaliações) |
-| Teto diário | 80 páginas do ML por dia, somando todos os comandos (`ML_CHROME_LIMITE_DIA` no `.env` muda) |
+| Teto diário | 40 páginas do ML por dia (era 80 até 17/11), somando todos os comandos (`ML_CHROME_LIMITE_DIA` no `.env` muda) |
 | Pausa depois de barreira | bloqueio, captcha ou pedido de login ⇒ o Chrome do projeto fica 6 h sem abrir página |
 | Cache de 12 h | busca, página e sugestão lidas há menos de 12 h voltam do cache sem abrir o Chrome — o `--executar` reaproveita o que o `--sondar` já leu |
 | Sugestões | uma consulta por termo, com 0,6 a 1,5 s entre elas |

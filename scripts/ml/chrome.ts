@@ -20,7 +20,7 @@ import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { lerArquivoEnv } from "./auth.js";
-import { resolve, join } from "node:path";
+import { basename, resolve, join } from "node:path";
 
 const RAIZ = resolve(import.meta.dirname, "../..");
 const PERFIL = join(RAIZ, ".chrome-ml");
@@ -41,12 +41,15 @@ const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 const ARQ_RITMO = join(PERFIL, "ritmo.json");
 const PASTA_CACHE = join(PERFIL, "cache");
-/** Páginas do ML por dia, somando todos os comandos. Um produto completo usa ~15. */
-export const LIMITE_DIA = numeroDoEnv(ENV.ML_CHROME_LIMITE_DIA, 80);
+/** Páginas do ML por dia, somando todos os comandos. Um produto completo usa ~15. Era 80; caiu para 40 em 17/11,
+ *  depois que o ML barrou o Chrome em 16/11 (decisão do Gabriel: menos volume, nada de disfarce). */
+export const LIMITE_PADRAO = 40;
+export const LIMITE_DIA = numeroDoEnv(ENV.ML_CHROME_LIMITE_DIA, LIMITE_PADRAO);
 const PAUSA_BARREIRA_H = 6;
 const VALIDADE_CACHE_H = 12;
 
-export type Ritmo = { dia: string; paginas: number; barrado_em: string | null };
+/** `barreira`, `comando` e `url` dizem que tipo de barreira foi (bloqueio, captcha ou login) e quem a levou (16/11). */
+export type Ritmo = { dia: string; paginas: number; barrado_em: string | null; barreira?: string; comando?: string; url?: string };
 
 /** Dia no fuso da máquina, "2026-11-11". O teto zera à meia-noite local, não à do UTC. */
 export function diaLocal(d: Date): string {
@@ -68,7 +71,8 @@ export function motivoParaParar(r: Ritmo, agora: Date, limite = LIMITE_DIA): str
   if (r.barrado_em) {
     const libera = new Date(Date.parse(r.barrado_em) + PAUSA_BARREIRA_H * 3_600_000);
     if (agora < libera) {
-      return `O ML barrou a leitura às ${hora(new Date(r.barrado_em))}. Pausa do Chrome do projeto até ` +
+      const quem = r.barreira ? ` (${r.barreira}${r.comando ? `, no ${r.comando}` : ""})` : "";
+      return `O ML barrou a leitura às ${hora(new Date(r.barrado_em))}${quem}. Pausa do Chrome do projeto até ` +
         `${hora(libera)}: insistir logo depois de um bloqueio costuma piorá-lo.\n` +
         `  Enquanto isso, a coleta roda só pela API: npm run ml:coletar -- produtos/<slug> --executar --sem-chrome`;
     }
@@ -272,7 +276,9 @@ export async function conectar(): Promise<Pagina> {
     const barreira = await avaliar(detectarBarreira);
     if (barreira) {
       // Registra para os próximos comandos respeitarem a pausa de 6 h, em vez de insistir.
-      gravarRitmo({ ...lerRitmo(), barrado_em: new Date().toISOString() });
+      // o tipo e o comando ficam gravados: quem bate na pausa depois sabe o que foi e quem gastou a liberação
+      const comando = process.argv.slice(1).map((a, i) => i === 0 ? basename(a) : a).join(" ").slice(0, 200);
+      gravarRitmo({ ...lerRitmo(), barrado_em: new Date().toISOString(), barreira, comando, url: url.slice(0, 200) });
       throw new Error(`${barreira} em ${url}. Parei: não contorno bloqueio, captcha nem login. ` +
         `O Chrome do projeto fica em pausa por ${PAUSA_BARREIRA_H} h.`);
     }

@@ -26,7 +26,7 @@ produto a que pertence. Decidido em 07/09/2026.
 | 2 | **26.** Catálogo × categorias | OK do operador para qualquer escrita | leitura pronta (`ml:catalogo-status`); vínculo pendente |
 | 3 | **1 + 17 + 15 + 16.** Piloto em nicho distante | produto, categoria, top-3 e 2 links do operador | parado nos inputs |
 | 4 | **23.** Repositório público | decisão sobre a trilha Hermes | v3 no ar em 11/11 |
-| 5 | **20.** Fidelidade do rótulo nas imagens | OK de custo | não começado |
+| 5 | **20.** Fidelidade do rótulo nas imagens | nada | **resolvido em 09/12** (imagens 2.0 em `metodo/imagens.md`); teste no ChatGPT/Gemini opcional |
 | 6 | **22.** Prova social real | 30 dias de anúncio (a partir de 05/11) | aguardando data |
 | 7 | **27.** Trilha Shopee | decisão de começar | por último, por decisão de 07/10 |
 
@@ -81,7 +81,8 @@ de cada termo. Falta rodar num produto novo de ponta a ponta; o esqueleto não �
 ### 15. Chrome do projeto: medir em volume — **vai junto com o piloto**
 - rodar um produto inteiro só com `ml:busca`/`ml:sugestoes`/`ml:pagina` e anotar se o ML bloqueia
   em algum volume (até agora ~40 páginas, nenhum bloqueio; um redirecionamento corrigido em 07/10);
-- desde 11/11 há teto de 80 páginas/dia e pausa de 6 h depois de barreira: medir se o teto aperta
+- desde 11/11 há teto diário de páginas (80; 40 desde 17/11, depois da barreira de 16/11) e pausa de 6 h
+  depois de barreira: medir se o teto aperta
   num dia de vários produtos (`.chrome-ml/ritmo.json` guarda o contador);
 - `ml:pagina` lê só as avaliações que a página mostra (as ~5 primeiras);
 - os seletores são do layout de 10/2026. Quando o ML mudar, o comando falha com "nenhum anúncio
@@ -111,6 +112,49 @@ O gpt-image-2 acerta o texto grande do rótulo e embaralha o miúdo. Testar: (a)
 gerando só o fundo e deixando o pote da foto base intacto; (b) capa com a foto real sobre fundo
 gerado. Medir custo e resultado antes de mudar o padrão. Cada teste pede OK de custo.
 
+**Teste de 09/12/2026 (issue #4): o prompt B vira o padrão.** Produto de teste: Cortina Líquida
+(anúncio da conta), o pior caso. Mesmo modelo (`gpt-image-2`), 1200×1200, medium, a mesma foto base.
+Foram 2 fotos (capa e foto 3) × 2 prompts × 2 tentativas, com 8 imagens a ~US$ 0,08 cada, ~US$ 0,64
+no total. A avaliação foi às cegas, com X e Y sorteados por foto.
+- Texto miúdo do rótulo (linhas como "Proporciona acabamento fosco…"): **B acertou 4 de 4**
+  tentativas e **A errou 4 de 4** ("Preparacoe", "Alta vejpdade", "Raol aplicação").
+- O operador não viu diferença no tamanho normal ("estão todas iguais") e deixou a escolha comigo.
+  Pela regra fixada antes, B empata nos outros critérios e ganha em fidelidade e em texto correto,
+  sem piorar a capa. Com o zoom do ML, o texto miúdo aparece para quem compra.
+- O que fez a diferença foi **transcrever o rótulo palavra por palavra entre aspas**, no lugar de
+  "mesmos textos". A máscara (a) não foi necessária. A ideia (b) fica para quando um rótulo resistir
+  à transcrição.
+- Defeito do B: escrito como "1,5 m x 1,6 m" nas laterais, o número saiu duas vezes. A orientação
+  agora é "cada medida uma vez, no seu lado".
+- O visual ficou igual de propósito, porque a cena foi mantida. Visual novo foi outro teste.
+
+**Visual novo (09/12):** foram duas direções na foto de benefícios da Cortina (~US$ 0,16). O operador
+aprovou a **editorial** (banheiro claro, luz natural, "Privacidade sem perder a luz") e recusou a
+arte de campanha (degradê azul, título gigante).
+
+**Lógica do set (09/12, definida pelo operador): cada foto quebra uma objeção ou dá um motivo de
+compra.** Fontes: perguntas, pontos fortes do produto, reclamações dos concorrentes, pontos fortes
+dos concorrentes que o nosso também tem, e modo de preparo ou uso. Antes dos prompts, o agente monta
+um mapa de objeções e leva ao operador junto com o custo. Dado sem fonte fica fora da foto. Com a
+autorização do operador, dado de produto similar vale, desde que fique marcado como tal na
+`entrada.md`.
+- Set da Cortina feito assim (`produtos/_teste-c3c-set-objecao/`, 7 imagens, ~US$ 0,56): capa,
+  "Privacidade sem perder a luz" (antes e depois), onde aplicar (+ tijolo de vidro), como aplicar em
+  4 passos, rendimento numa janela de 1,5 × 1,6 m, e "sem cheiro forte". **Aprovado pelo operador
+  como o novo padrão.** Todo o texto novo saiu correto.
+- Ficaram sem resposta, e fora das fotos: de que lado do vidro aplicar e como evitar marca do rolo.
+- Rendimento: nenhuma fonte diz se os 2,5 m² valem para todas as demãos. Há o indício de uma
+  avaliação real de concorrente (250 mL numa janela de 1,60 × 1,60 m em 3 demãos).
+
+**Resolvido em 09/12/2026.** A versão 2.0 está em `metodo/imagens.md`: rótulo transcrito, ordem de
+prompt do guia da OpenAI, lógica de objeção, estilo editorial e 7 formatos de foto. Custo total da
+issue: 17 imagens, ~US$ 1,36. Fica em aberto, como opcional:
+- o operador colar o prompt no ChatGPT ou no Gemini, para confirmar o modo sem API
+  (`produtos/_teste-c3-cortina/B-para-colar.md`);
+- testar os modelos `gpt-image-2.5`/`2.6` que já aparecem na conta, com o preço apurado antes;
+- a personalização de inspiração nos concorrentes (fotos 6 a 8) se soma ao set de 7 do método, e
+  hoje dá 10 fotos. O operador decide se mantém as duas.
+
 ### 22. Prova social real depois das primeiras vendas — **prioridade 6, a partir de 05/11**
 A foto 5 do piloto de 06/10 ficou sem prova social. Aos 30 dias: `ml:pagina` no próprio anúncio; se
 houver avaliação boa e útil, gerar a foto 5 com ela (só texto real).
@@ -120,6 +164,46 @@ A metodologia externa tem seção própria de criação de anúncio na Shopee; e
 Mercado Livre. Quando abrir: reaproveitar ficha de entrada, evidências, aprendizado do nicho e fotos,
 mas com título/descrição/ficha/variações e validação próprios da Shopee, sem levar limites nem payload
 do ML. Primeiro piloto manual; API só depois de apurar autorização e contrato dos campos.
+
+### 28. Modo sem API: piloto de ponta a ponta — **fechado no kit em 10/12 (issue #2)**
+Piloto aberto em 09/12 com o **verniz multiuso base água** do operador, numa cópia do projeto do jeito que o
+mentorado recebe (`Projects\piloto-sem-api-verniz`: v4 sem commit, sem `.env`, token nem produtos do
+operador, `Modo: sem API`). Chegou à Etapa A: sugestões, buscas e 10 páginas de concorrentes lidas pelo
+Chrome do projeto (17 páginas em 09/12 e 1 em 10/12, sem barreira). Em 10/12 seguiu até o kit:
+dossiê, top-3 confirmadas, título A escolhido, descrição, mapa de objeções, 6 prompts de foto e
+`kit-anuncio.md`, todos na pasta do piloto. Parado nos dados que só o operador dá (categoria, tipo,
+preço, estoque, garantia, GTIN, embalagem) e na geração das fotos. O que travou ou se aprendeu:
+- **"Este é o meu produto" não tem prova sem API.** O operador indicou o catálogo de outro verniz da mesma fábrica
+  (resinas, ceras e fungicidas, para parede), mas o folheto e a FISPQ dele são do Verniz
+  Multiuso Base Água, cujo catálogo é outro (descrição igual ao folheto: NBR 11702 tipo 4.3.2.1,
+  copolímero acrílico, 50 m²/demão). Só a comparação da página com o folheto pegou. O manual/03 ganhou a
+  regra: comparar a página indicada com o rótulo e parar se não bater.
+- **O Chrome do projeto não lê perguntas** nem "outras opções de compra" do catálogo. Sem API, as
+  perguntas só vêm do operador (texto ou print). O manual/03 dizia que o agente lia; corrigido.
+- **Teto e porta do Chrome são por pasta** (`.chrome-ml/ritmo.json` de cada cópia). Duas pastas no
+  mesmo dia somam até 80 páginas. No piloto: `ML_CHROME_PORTA=9335` e `ML_CHROME_LIMITE_DIA=20`. A
+  fila de produtos (C5) e quem roda mais de uma cópia precisam de um teto por máquina.
+- **Lista de sugestões não se copia:** ela fecha ao tentar selecionar. No plano B, o manual pede print.
+- **Qual produto é** (Base Água × Antiderrapante) estava PENDENTE desde 18/11; resolveu-se só no
+  piloto (Base Água). Não é do modo sem API, mas atrasou a Etapa A.
+- **Acabamento:** a descrição técnica do fabricante diz semibrilho; "ótimo brilho" é frase de capa.
+- **O operador não tinha o rótulo.** Decidiu (10/12) usar a ficha do fabricante reproduzida no
+  catálogo do mesmo produto. O manual/03 não prevê isso: falta dizer que dado do catálogo é aceito
+  com a autorização dele e marcado "catálogo" na `entrada.md`.
+- **Foto base sem API não tem comando.** O `ml:fotos` usa `/products` (401 sem token) e o
+  `ml:pagina` não baixa a galeria. Saiu com um script avulso no Chrome do projeto (1 página), lendo
+  `img[data-zoom]`. Vale um `ml:pagina --fotos`. A foto 01 do catálogo parece redesenhada (letra do
+  rótulo diferente da foto real de outro vendedor e do folheto); usar foto de outro vendedor em
+  anúncio sem catálogo pode gerar denúncia. A foto própria do operador continua sendo o certo.
+- **Prova social sai do set** no anúncio sem catálogo: as avaliações lidas são do catálogo, de vários
+  vendedores.
+
+**Fechado por decisão do operador em 10/12** ("já tá ótimo com o que foi gerado"): o modo sem API levou
+um produto real da sondagem até o kit pronto para colar. **Não foi testado:** gerar as fotos no
+ChatGPT/Gemini, o formulário do ML (o que ele pede, se o título trava por ali) e se o produto feito sem
+API serve depois no modo com API (história 7 da spec #1). Fica para o primeiro mentorado que publicar
+por este modo. Próximos itens que saíram do piloto: `ml:pagina --fotos` e a regra do "sem rótulo"
+no manual/03.
 
 ## PARADO DE PROPÓSITO  *(5)*
 

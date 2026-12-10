@@ -38,14 +38,31 @@ a seis ângulos que guiarão título, ficha, descrição e imagens.
 
 ## 2. Prompts de imagem
 
-Criar `produtos/<slug>/prompts-imagens.json` a partir do dossiê:
+Ler o set efetivo, com a personalização do operador aplicada:
 
-1. capa sem texto, selo nem logo novo: semiambientada (produto grande em destaque, fundo com
-   contexto e quebra de cor) ou fundo quase branco para produto básico;
-2. qualidade ou diferencial;
-3. principais dúvidas;
-4. benefícios;
-5. prova social, somente se houver prova real.
+```bash
+npm run personalizacao -- ver imagens --produto produtos/<slug>
+```
+
+O padrão do método ([metodo/imagens.md](../metodo/imagens.md), versão 2.0 de 09/12/2026): **cada
+foto quebra uma objeção ou dá um motivo para comprar**. Antes dos prompts, montar o
+`produtos/<slug>/mapa-objecoes.md` a partir de cinco fontes: perguntas, pontos fortes do produto,
+reclamações dos concorrentes, pontos fortes dos concorrentes que o nosso também tem e modo de
+preparo ou uso. Levar o mapa ao operador junto com o pedido de custo. Os formatos do set padrão são:
+
+1. capa sem texto, selo nem logo novo, com o produto grande e o resultado ou o uso ao fundo;
+2. objeção nº 1 (quase sempre o resultado: antes e depois);
+3. dúvidas (onde usar, compatibilidade);
+4. como usar ou aplicar, em passos, só com dado de fonte;
+5. medidas ou rendimento, traduzidos em algo que se enxerga;
+6. por que este (os pontos fortes);
+7. prova social, somente se houver prova real.
+
+Todo prompt leva o rótulo transcrito palavra por palavra e segue o estilo editorial.
+
+Criar `produtos/<slug>/prompts-imagens.json` a partir do mapa, um item por foto e na ordem dele. Os blocos `[invariante]` valem em todo prompt, mesmo que o prompt da foto tenha sido
+personalizado. Título, ficha e descrição seguem o mesmo caminho: `ver texto` e `ver plataforma`
+([docs/21](21-personalizacao.md)).
 
 ## 3. Título
 

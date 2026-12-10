@@ -3,6 +3,35 @@
 O que mudou em cada versão publicada. O `npm run atualizar` mostra a versão nova; aqui fica o
 histórico. Quem mantém o projeto escreve a versão nova no topo antes de publicar.
 
+## v4 — 10/12/2026 — Modo sem API e teto de 40 páginas do ML por dia
+
+**Depois de atualizar:** rode `npm.cmd run verificar`. Se você tirou o `#` da linha
+`ML_CHROME_LIMITE_DIA=80` do seu `.env`, apague essa linha (ou troque por 40): enquanto ela estiver
+lá, o teto antigo continua valendo. Quem ainda não tem as chaves do ML e da OpenAI pode começar pelo
+modo sem API: rode `npm.cmd run verificar -- --sem-api` e siga o `manual/03-MODO-SEM-API.md`.
+
+- **Modo sem API, para fazer o primeiro anúncio no mesmo dia.** Sem criar app de desenvolvedor no ML
+  e sem crédito na OpenAI. O agente monta o dossiê, o título, os prompts das imagens e a descrição, e
+  entrega um `kit-anuncio.md` com os campos na ordem do formulário do ML. Você gera as imagens no
+  ChatGPT ou no Gemini, com a sua foto, e publica pelo formulário. Para ligar, troque a linha
+  **Modo:** do seu `OPERACAO.md` por `- **Modo:** sem API` (a linha nova está no
+  `OPERACAO.example.md`; sem ela, o agente segue o caminho com API, como antes).
+- **O que fica sem conferir no modo sem API:** se a categoria e os campos obrigatórios da ficha estão
+  certos, se o produto tem catálogo e o código de barras. Quem confere é o formulário do ML, na hora
+  de publicar. Sem ferramenta de pesquisa, o título sai com mais chute, e o agente avisa.
+- **`verificar --sem-api`** não cobra `.env`, token do ML nem chave da OpenAI. Continua cobrando o
+  Node e o `OPERACAO.md`, e avisa se o `OPERACAO.md` não disser `Modo: sem API`. Sem a opção, quem
+  ainda não tem as chaves vê o caminho do modo sem API em vez de só a reprovação.
+- **Claude in Chrome na sua conta do ML: só para preencher o formulário, e só se você pedir.** A regra
+  da v2 continua: o agente não lê o Mercado Livre no seu navegador. A única exceção, no modo sem API,
+  é preencher o formulário de anúncio na sua conta logada, quando você autorizar na conversa, para
+  aquele produto. O clique em **Publicar** é sempre seu.
+- **Teto do Chrome do projeto: 40 páginas do ML por dia (era 80).** O ML barrou o Chrome do projeto
+  em 16/11; a resposta foi ler menos, sem disfarçar a automação. Um produto completo usa cerca de 15
+  páginas. Valor vazio ou errado em `ML_CHROME_LIMITE_DIA` volta para 40.
+- **A pausa diz o que aconteceu.** Quando o ML barra o Chrome do projeto, a mensagem mostra o tipo da
+  barreira (bloqueio, captcha ou login) e o comando que a levou.
+
 ## v3 — 11/11/2026 — Ajustes do Chrome do projeto no .env.example
 
 **Depois de atualizar:** nada obrigatório. Só se quiser mudar o teto diário ou apontar onde está o

@@ -12,6 +12,9 @@ OPERACAO.md
 # Um arquivo por nicho de quem opera; só o modelo vai para o git.
 nichos/*
 !nichos/EXEMPLO.md
+# Personalização do criador (docs/21): é de quem opera e sobrevive ao npm run atualizar.
+personalizacao/*
+!personalizacao/EXEMPLO.md
 
 node_modules/
 
