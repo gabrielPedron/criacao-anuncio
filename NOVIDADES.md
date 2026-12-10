@@ -31,6 +31,13 @@ modo sem API: rode `npm.cmd run verificar -- --sem-api` e siga o `manual/03-MODO
   páginas. Valor vazio ou errado em `ML_CHROME_LIMITE_DIA` volta para 40.
 - **A pausa diz o que aconteceu.** Quando o ML barra o Chrome do projeto, a mensagem mostra o tipo da
   barreira (bloqueio, captcha ou login) e o comando que a levou.
+- **Hermes: OK na tela antes de publicar, com o script dentro do projeto.** Quem usa o Hermes no
+  lugar do Claude Code pode ligar uma parada antes de qualquer comando que escreve no Mercado Livre:
+  o Hermes mostra o comando e só roda depois do seu clique em **Run**. O script vem com o projeto
+  (`scripts/hermes/ok-ml.mjs`) e é atualizado pelo `npm run atualizar`; ligar é uma vez só, pelo
+  `manual/HERMES-INSTALACAO.md`, seção "OK antes de publicar". Quando uma atualização mudar esse
+  script, a versão nova já roda, mas o `hooks doctor` avisa até você aprovar de novo: rode o
+  `hooks revoke` e o `--accept-hooks` da mesma seção. Só o `--accept-hooks` não basta.
 
 ## v3 — 11/11/2026 — Ajustes do Chrome do projeto no .env.example
 
