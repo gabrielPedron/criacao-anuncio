@@ -148,7 +148,8 @@ instalação.
 hermes --version
 ```
 
-Deve aparecer algo como `Hermes Agent v0.21.5` e `Up to date`. O plugin exige versão **0.21.4 ou
+Deve aparecer algo como `Hermes Agent v1.0.2 (2026.9.24) · stable` (a versão de uma instalação nova
+em 11/12/2026) e `Up to date`. O plugin exige versão **0.21.4 ou
 mais nova**. (Depois de instalar o app Desktop do passo 10, a versão passa a aparecer como
 `v0.21.5+6569.g7533bd2`.)
 
@@ -244,8 +245,9 @@ hermes -p anuncios model
 ```
 
 Na lista de provedores, escolha a opção do plugin. **O nome muda com a versão do plugin:** até a
-0.3.0 era **"Claude Subscription DirectSDK (Experimental)"**; na 0.5.2 o código do plugin chama de
-**"Claude Code (subscription)"** (lido no código em 09/12/2026, não visto na tela). Na v0.21.5 era o
+0.3.0 era **"Claude Subscription DirectSDK (Experimental)"**, e na 0.5.2 o app Desktop mostra o mesmo
+nome (visto na tela em 11/12/2026; o código do plugin também fala em "Claude Code (subscription)",
+então aceite qualquer um dos dois). Na v0.21.5 era o
 número 40, mas o número também muda: leia o nome. Digite o número e Enter; a opção marcada de início
 é o Nous Portal, então **não aperte só Enter**. Não escolha "Anthropic": ela pede API key.
 
@@ -487,6 +489,7 @@ Três hábitos que evitam surpresa:
 |---|---|---|---|
 | 30/09 a 03/10/2026 | v0.21.5 e v0.21.5+6569 | 0.3.0 (`ef73726c`) | Passou |
 | 09/12/2026 | v0.23.6 | 0.5.2 (`53b5b5b5`) | Passou nos quatro, depois do conserto do passo 6. Feito num perfil novo e numa cópia nova do projeto público (v3), com os comandos exatamente como estão acima; a cópia ficou sem nenhuma alteração |
+| 11/12/2026 | v1.0.2 (instalação nova, canal stable) | 0.5.2 | Passou: responde `ok` pela assinatura depois do mesmo conserto do passo 6 (sem ele, `Unknown provider`); a trava do OK (hook) e a trava do link funcionam como na v0.23.6. Instalado numa pasta isolada, sem mexer na instalação do mantenedor |
 
 ## Quanto da assinatura um produto gasta
 
@@ -828,20 +831,25 @@ policy` com o site de exemplo, que depois saiu da lista).
 | O Hermes diz que o comando "rodou sem bloqueio" logo depois de você clicar em Run | O modelo não vê o seu clique e acha que não houve trava | É só a explicação dele; o cartão funcionou |
 | No app Desktop, o link que você colou virou um chip com ícone de corrente e, na conversa, aparece "Context Warnings" com `Keyless Exa extract failed` ou `CRAWL_LIVECRAWL_TIMEOUT` | O app transformou o link em `@url` e o Hermes tentou buscar a página por um serviço de fora | Para link do ML, ligue a trava do link. O Claude recebe o link mesmo assim e segue pelo `ml:referencia` |
 | Um comando `npm run ml:coletar` ou `ml:busca` aparece com `exit 124` depois de 60 s, e o Hermes roda de novo | O próprio Hermes escolheu 60 s de limite para o comando, e a coleta demora mais | Diga a ele: "esse comando demora; rode com limite de 300 segundos". Rodar duas vezes gasta páginas do teto do dia |
+| O Hermes diz que o cartão de aprovação não vai aparecer, ou, depois do Reject, inventa outra causa para o bloqueio | O modelo não enxerga o hook do OK; ele só vê o resultado | Ignore a explicação. O cartão aparece mesmo assim, e o Reject funcionou |
 | No app Desktop, o rodapé mostra a pasta do usuário (por exemplo `gabri`) e não o projeto | A conversa nova foi aberta fora do projeto, então o `AGENTS.md` não é lido | Ctrl+K, escolha **Anuncios ML** e clique em **New session** |
 
 ## Pendências (ainda não validado)
 
 - [x] Teste de leitura do passo 9 (02/10/2026): o Hermes leu `AGENTS.md` e `OPERACAO.md`, citou
-  regras e checkpoints, estava na pasta certa e não alterou nada. Feito pelo terminal; falta
-  repetir na aba Chat do dashboard.
+  regras e checkpoints, estava na pasta certa e não alterou nada. Feito pelo terminal e, em
+  03/10/2026, no app Desktop. Em 11/12/2026 a aba Chat do dashboard abriu já na pasta do projeto e
+  mostrou que é o mesmo terminal do Hermes dentro da página; a digitação ali não foi automatizada.
 - [x] App Desktop (03/10/2026): abre, conversa pelo Claude e lê o `AGENTS.md` do projeto. Colar
-  imagem, texto longo e link testado em 09/12/2026 (item abaixo). Anexo pelo "+" não testado.
-- [ ] Decidir se os alunos usam só o perfil padrão, sem criar o `anuncios`. A favor: menos `-p
-  anuncios` nos comandos e, pelo código do app, nenhuma tela "not connected". Contra: quem já usa o
-  Hermes para outra coisa mistura tudo. Na versão de 09/12 a tela "not connected" deixou de voltar
-  depois do primeiro "I'll choose a provider later" (lido no código), o que tira o principal motivo
-  da troca. Não testado na tela.
+  imagem, texto longo e link testado em 09/12/2026 (item abaixo). Anexo pelo "+" testado em
+  11/12/2026: o "+" abre Files, Folder, Images, Paste image e URL; uma foto escolhida em Images virou
+  anexo e o Hermes leu a marca e o peso no rótulo.
+- [x] Perfil dos alunos (11/12/2026): **fica o `anuncios`**. Separa os anúncios de qualquer outro uso
+  do Hermes, e a tela "not connected", que era o motivo para usar o perfil padrão, não volta depois do
+  primeiro "I'll choose a provider later". O manual, o hook e a memória já usam esse nome.
+- [x] Cartão de aprovação no app Desktop (11/12/2026, perfil `anuncios`): **Run** executa uma vez e
+  **Reject** impede o comando; o Hermes recebe "The user has NOT consented to this action". O memory
+  graph (Ctrl+K, "Memory Graph") mostra as entradas do `MEMORY.md` e do `USER.md`, inclusive as do dia.
 - [x] Conferir o plugin depois das atualizações do Hermes (09/12/2026, v0.23.6, plugin 0.5.2): o passo
   6 quebrou no Windows e tem conserto; o teste das quatro coisas passou (veja "Versões").
 - [x] Rodar um produto real de ponta a ponta no Hermes: um produto publicado em 06/10/2026.
@@ -851,8 +859,9 @@ policy` com o site de exemplo, que depois saiu da lista).
   limite em números e a conta do mantenedor é Max). Ficou uma estimativa (veja "Quanto da assinatura
   um produto gasta").
 - [x] Fluxo de duas paradas (imagens e final), com a ficha completa pedida no início, gravado no
-  `OPERACAO.md` do mantenedor e conferido: o Hermes descreveu o fluxo certo. Falta decidir como
-  ensinar os alunos a gravar o deles.
+  `OPERACAO.md` do mantenedor e conferido: o Hermes descreveu o fluxo certo. Decidido em 11/12/2026:
+  os alunos seguem os 4 checkpoints do método, que são padrão e ficam fora da personalização; as duas
+  paradas são preferência do mantenedor e não entram no material dos alunos.
 - [x] Publicar pelo Hermes com OK (09/12/2026): decidido que o Hermes publica, mas só depois do
   clique em **Run** no cartão de aprovação. Hook ligado e testado nos perfis `anuncios` e de teste
   (veja "OK antes de publicar"). O bloqueio total (`approvals.deny`) ficou como alternativa e saiu do
@@ -875,7 +884,13 @@ policy` com o site de exemplo, que depois saiu da lista).
   sem API, Cortina Líquida 260g. O Hermes configurou o projeto, coletou, parou no checkpoint, montou
   o kit e ajustou o criador com OK. Errou duas coisas que só corrigiu quando cobrado ("volume" sem
   dado de volume e frase sem fonte na descrição). Detalhes no backlog, item 29.
-- [ ] Repetir os passos 1 a 4 numa máquina (ou usuário do Windows) sem Hermes antes de gravar a aula.
+- [x] Passos 1 a 4 numa instalação nova (11/12/2026): o instalador oficial, rodado numa pasta isolada
+  (`HERMES_HOME` próprio), instalou a **v1.0.2** sem erro; `hermes --version` e `claude auth status`
+  responderam como no manual. Em seguida os passos 5 a 7 e as duas travas passaram (tabela de
+  "Versões"). Não é uma máquina limpa: Git, Python, Node e o login do Claude já existiam, e o
+  assistente do passo 2 não apareceu porque o teste rodou sem terminal interativo.
+Nota para a gravação: mostre o passo 2 (assistente do Quick Setup) numa tela real. É a única parte
+da instalação que nenhum teste automático cobre.
 
 ## Fontes
 

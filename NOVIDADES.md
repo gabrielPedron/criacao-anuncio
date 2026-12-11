@@ -3,6 +3,25 @@
 O que mudou em cada versão publicada. O `npm run atualizar` mostra a versão nova; aqui fica o
 histórico. Quem mantém o projeto escreve a versão nova no topo antes de publicar.
 
+## v6 — 11/12/2026 — Hermes conferido na versão 1.0.2, do começo ao fim
+
+**Depois de atualizar:** se você usa o Hermes, rode o "Teste das quatro coisas" do
+`manual/HERMES-INSTALACAO.md`.
+
+- **Quem instala o Hermes agora recebe a versão 1.0.2, e o manual vale para ela.** Conferidos:
+  instalação, perfil `anuncios`, plugin da assinatura, conversa pelo Claude, a trava que pede o seu
+  OK antes de publicar e a trava do link do Mercado Livre. O conserto do passo 6 (apagar a pasta
+  `tests` do plugin e religar) continua necessário; sem ele, aparece `Unknown provider`.
+- **Perfil:** use o `anuncios`, como no manual. Ele separa os anúncios de qualquer outro uso do Hermes.
+- **Paradas:** você segue os 4 checkpoints do método, como no Claude Code.
+- **App Desktop:** o botão Reject do cartão de aprovação impede o comando. Se o Hermes explicar o
+  bloqueio de outro jeito, ignore a explicação: o cartão funcionou. O "+" da caixa de mensagem anexa
+  imagens e arquivos, e o Hermes lê o rótulo da foto.
+- **Nome do provedor no passo 7:** procure "Claude Subscription DirectSDK (Experimental)". Em algumas
+  telas aparece "Claude Code (subscription)"; é o mesmo.
+- **Comando cortado com `exit 124`:** o Hermes às vezes põe 60 segundos de limite num comando que
+  demora mais, como a coleta. Peça para rodar de novo com limite de 300 segundos.
+
 ## v5 — 11/12/2026 — Título e descrição só com o que tem fonte
 
 - **Sem ferramenta de pesquisa, o agente não fala mais em "volume".** O número de resultados de uma
