@@ -22,6 +22,10 @@ que vira promessa tem a fonte registrada no `evidencias.json` (docs/18).
 ## titulo-sem-pesquisa
 **Sem pesquisa própria:** usar termos dos concorrentes e tendências da plataforma, avisando que o
 sinal é mais fraco.
+Sem ferramenta de pesquisa não existe volume de busca: o número de resultados de uma busca mede
+concorrência, nunca demanda, e não pode ser chamado de "volume". Cada termo proposto cita a sua
+fonte (sugestão da própria plataforma pesa mais que aparecer em título de concorrente); termo sem
+sugestão da plataforma entra só com o aviso de sinal fraco.
 
 ## titulo-opcoes
 Entregar três opções, cada uma com o ângulo de busca que ela cobre. Mostrar ao operador o título
@@ -34,3 +38,7 @@ Preencher todos os atributos confirmados da categoria e marcar o que depende do 
 Cada objeção do dossiê (§5) precisa de um trecho da descrição que a responda. Se o dado não existe
 (número de demãos, lado de aplicar, como remover…), perguntar ao operador **antes** da revisão
 final: editar depois de publicado pode mexer no ranqueamento.
+Antes de mostrar a descrição e o texto das fotos, conferir frase por frase: toda afirmação sobre o
+produto aponta para a ficha de entrada, o rótulo ou o operador. Frase tirada de anúncio de
+concorrente e qualificador que soa natural sem ter fonte ("suficiente para uma janela média",
+"demãos finas") saem antes do rascunho, ou viram pergunta ao operador.

@@ -18,7 +18,7 @@ produto a que pertence. Decidido em 07/09/2026.
 
 ---
 
-## FAZER  *(10, em ordem de prioridade — reorganizado em 07/10/2026)*
+## FAZER  *(12, em ordem de prioridade — reorganizado em 07/10/2026)*
 
 | # | Item | Depende de | Estado |
 |---|---|---|---|
@@ -204,6 +204,43 @@ ChatGPT/Gemini, o formulário do ML (o que ele pede, se o título trava por ali)
 API serve depois no modo com API (história 7 da spec #1). Fica para o primeiro mentorado que publicar
 por este modo. Próximos itens que saíram do piloto: `ml:pagina --fotos` e a regra do "sem rótulo"
 no manual/03.
+
+### 29. Piloto do aluno pelo Hermes — **fechado no kit em 11/12 (issue #6, fase 1)**
+Simulação do mentorado: perfil `aluno-teste` do Hermes (assinatura do Claude, sem memória da conta),
+clone limpo do repositório público v4 em `Documents\teste-aluno\criacao-anuncio`, modo sem API, sem
+ferramenta de pesquisa. Produto: uma cortina líquida de 260 g do operador, já publicada pelo método com o Claude,
+para comparar. O "aluno" (o Claude, fazendo o papel) respondeu só com dados que o operador já tinha
+dado para esse produto. Cinco mensagens, cerca de 20 minutos de Hermes, 10 páginas do ML pelo Chrome
+do projeto (`ML_CHROME_PORTA=9336`, teto 20), nenhuma barreira.
+
+O que deu certo sem ajuda: configuração do clone novo (`.env` vazio, `OPERACAO.md` com `Modo: sem
+API`, `verificar --sem-api`, `npm test` 75/75), arquivo do nicho, `entrada.md`, sondagem, leitura dos
+3 links, descarte das avaliações do Dry Levis e do LT Shiner de catálogo (produto multiuso, de parede),
+parada no checkpoint 1, 3 títulos sem escolher por ele (título irreversível), garantia e GTIN pedidos
+com motivo, prompts no padrão Imagens 2.0 com o rótulo transcrito, foto de prova social fora do set,
+kit completo. Na conferência pedida, achou sozinho mais três frases sem fonte nos prompts e perguntou
+o que só o aluno sabe. No fim fez o "ajustar o criador": propôs, perguntou a camada e só gravou com o
+OK (`personalizacao/texto.md`, fora do git; `npm run atualizar` continuou liberado).
+
+O que errou e só corrigiu quando cobrado:
+- **Chamou contagem de resultados da busca de "volume"** ("cortina líquida para vidro, maior
+  volume"). Sem ferramenta paga não há volume; o `ml:busca` mede concorrência. Um dos três termos não
+  tinha nenhuma sugestão do ML e foi trocado.
+- **Descrição e prompts com frase sem fonte:** "o suficiente para uma janela de tamanho médio", "sem
+  bloquear a luz natural" (frase de concorrente), "demãos finas".
+- As duas regras viraram personalização do aluno de teste. **Proposta:** subir as duas para o
+  `metodo/` (blocos `titulo-sem-pesquisa` e `descricao-objecoes`), porque o erro não é do nicho e o
+  aluno real não vai saber cobrar. **Feito em 11/12** com OK do operador: as duas regras entraram
+  nos blocos do `metodo/texto.md` e na seção v5 do NOVIDADES (data a preencher ao publicar).
+
+Achados do Hermes:
+- **O modelo pôs 60 s de limite no terminal** e o `ml:coletar --sondar` foi cortado (código 124); ele
+  rodou de novo e duplicou a sondagem. O padrão do Hermes é 180 s. Aviso no manual do Hermes.
+- O raciocínio aparece em inglês no terminal ("Thought"); as respostas vieram em português.
+- A ferramenta de escrita do Hermes recusa sobrescrever arquivo existente; ele contornou com patch.
+
+**Não testado:** gerar as fotos, o formulário do ML e a publicação pelo cartão de aprovação; o Hermes
+Desktop nesta rodada (foi pelo terminal); máquina sem Hermes instalado (passos 1 a 4).
 
 ## PARADO DE PROPÓSITO  *(5)*
 

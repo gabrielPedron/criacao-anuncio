@@ -827,6 +827,7 @@ policy` com o site de exemplo, que depois saiu da lista).
 | `hooks doctor` mostra `script modified since approval` | O `npm run atualizar` trouxe uma versão nova do `scripts/hermes/ok-ml.mjs` | Leia o que mudou, rode o `hooks revoke` e o `--accept-hooks` (veja "Quando o `atualizar` muda o script") |
 | O Hermes diz que o comando "rodou sem bloqueio" logo depois de você clicar em Run | O modelo não vê o seu clique e acha que não houve trava | É só a explicação dele; o cartão funcionou |
 | No app Desktop, o link que você colou virou um chip com ícone de corrente e, na conversa, aparece "Context Warnings" com `Keyless Exa extract failed` ou `CRAWL_LIVECRAWL_TIMEOUT` | O app transformou o link em `@url` e o Hermes tentou buscar a página por um serviço de fora | Para link do ML, ligue a trava do link. O Claude recebe o link mesmo assim e segue pelo `ml:referencia` |
+| Um comando `npm run ml:coletar` ou `ml:busca` aparece com `exit 124` depois de 60 s, e o Hermes roda de novo | O próprio Hermes escolheu 60 s de limite para o comando, e a coleta demora mais | Diga a ele: "esse comando demora; rode com limite de 300 segundos". Rodar duas vezes gasta páginas do teto do dia |
 | No app Desktop, o rodapé mostra a pasta do usuário (por exemplo `gabri`) e não o projeto | A conversa nova foi aberta fora do projeto, então o `AGENTS.md` não é lido | Ctrl+K, escolha **Anuncios ML** e clique em **New session** |
 
 ## Pendências (ainda não validado)
@@ -870,6 +871,10 @@ policy` com o site de exemplo, que depois saiu da lista).
   sozinha (leu o rótulo); texto longo de 21 linhas entrou inteiro; link do ML virou `@url` e o
   Hermes tentou buscar a página por fora (deu tempo esgotado). Daí saiu a trava do link, testada no
   terminal e no app. Ligada no perfil de teste e, em 09/12/2026, no perfil `anuncios`.
+- [x] Piloto do aluno de ponta a ponta até o kit (11/12/2026): perfil de teste, clone limpo, modo
+  sem API, Cortina Líquida 260g. O Hermes configurou o projeto, coletou, parou no checkpoint, montou
+  o kit e ajustou o criador com OK. Errou duas coisas que só corrigiu quando cobrado ("volume" sem
+  dado de volume e frase sem fonte na descrição). Detalhes no backlog, item 29.
 - [ ] Repetir os passos 1 a 4 numa máquina (ou usuário do Windows) sem Hermes antes de gravar a aula.
 
 ## Fontes

@@ -3,6 +3,15 @@
 O que mudou em cada versão publicada. O `npm run atualizar` mostra a versão nova; aqui fica o
 histórico. Quem mantém o projeto escreve a versão nova no topo antes de publicar.
 
+## v5 — 11/12/2026 — Título e descrição só com o que tem fonte
+
+- **Sem ferramenta de pesquisa, o agente não fala mais em "volume".** O número de resultados de uma
+  busca mostra quanta concorrência existe, não quanta gente procura. Cada termo das 3 buscas
+  principais vem com a fonte, e o termo que a sugestão do ML não mostra vem com o aviso de sinal fraco.
+- **A descrição e o texto das fotos passam por conferência frase por frase** antes de chegar a você:
+  toda afirmação aponta para a sua ficha, o rótulo ou uma resposta sua. Frase copiada de concorrente
+  e detalhe inventado ("suficiente para uma janela média") saem, ou viram pergunta.
+
 ## v4 — 10/12/2026 — Modo sem API e teto de 40 páginas do ML por dia
 
 **Depois de atualizar:** rode `npm.cmd run verificar`. Se você tirou o `#` da linha
